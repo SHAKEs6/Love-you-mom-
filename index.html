@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f0"><title>For Mum, With Love ❤️</title>
+<style>
+:root{--rose:#d86b83;--deep:#7f4057;--gold:#c99b54;--ink:#563744}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,serif;background:linear-gradient(145deg,#fff7f1,#fce6e8 48%,#fff1dc);overflow-x:hidden}
+main{width:min(780px,calc(100% - 28px));margin:auto;padding:34px 0;text-align:center;position:relative;z-index:1}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}.heart{position:absolute;top:-30px;color:#df8da0;opacity:.6;animation:drift linear infinite}@keyframes drift{to{transform:translateY(110vh) rotate(30deg)}}
+.pill{display:inline-block;padding:10px 19px;border:1px solid #e6b7a7;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#a56a65;background:#fff9f3b8}
+h1{font-size:clamp(2.7rem,9vw,5rem);line-height:1;margin:30px 0 8px;color:#713e54}.script{font-size:clamp(2rem,7vw,3.3rem);font-style:italic;color:var(--rose);margin:0 0 16px}
+.lead{font-size:clamp(1.05rem,3.6vw,1.3rem);line-height:1.7;max-width:620px;margin:0 auto 25px;color:#815d65}
+.card{background:#fffaf4e8;border:1px solid #eccbc0;border-radius:30px;padding:clamp(20px,5vw,40px);box-shadow:0 18px 55px #a86a6a20;overflow:hidden;position:relative}
+.card:before{content:"";position:absolute;top:0;left:10%;right:10%;height:3px;background:linear-gradient(90deg,transparent,#d5a45d,#d97991,transparent)}
+.big{font:900 clamp(2.3rem,10vw,5.3rem)/.98 Arial,sans-serif;letter-spacing:-.055em;color:#d34f76;text-shadow:2px 3px 0 #f5d4cf;margin:4px 0 28px;overflow-wrap:anywhere}
+.photo{width:100%;display:block;object-fit:cover;border-radius:22px;border:5px solid white;box-shadow:0 10px 30px #7e4c5a22}.together{max-width:540px;margin:auto}.caption{font-style:italic;color:#a16d76;margin:12px 0 30px}
+.letter{margin:30px auto 18px;text-align:left;max-width:610px;padding:24px clamp(18px,4vw,32px);border-radius:22px;background:linear-gradient(135deg,#fff3ed,#fffaf4);border:1px solid #f0d6c9;line-height:1.85;font-size:1.12rem}
+.letter h2{text-align:center;color:#a34f6a;font-size:2rem;font-style:italic;font-weight:normal;margin:0 0 12px}.sig{text-align:right;color:#bd6a7e;font-style:italic;font-size:1.25rem;margin-top:15px}
+.son{max-width:230px;margin:22px auto 6px}.son img{max-height:300px;object-fit:cover;object-position:center 22%}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,#bd5574,#df8190);color:white;font-weight:bold;font-size:1rem;box-shadow:0 8px 22px #a34f6a30;cursor:pointer}
+.hint{font: .9rem Arial;color:#a17b7b;margin-top:10px}footer{color:#a77e7e;font-size:.9rem;margin:28px 0 0}footer strong{color:#a64d69;font-weight:normal}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head><body><div class="hearts" id="hearts"></div><main>
+<div class="pill">25 December · A little love for Mum</div><h1>Merry Christmas,</h1><div class="script">Mum ❤️</div>
+<p class="lead">A small page for the woman who means more than words can ever explain.</p>
+<section class="card">
+<div class="big">HADI KAA THAO KAKO SAWA 😂</div>
+<div class="together"><img class="photo" src="assets/mum-and-me.jpg" alt="Mum and her son together"><p class="caption">One of my favourite people, and one of my favourite memories. ❤️</p></div>
+<div class="letter"><h2>A letter from your son</h2>
+Mum,<br><br>Merry Christmas! ❤️ I may not always say it as much as I should, but I appreciate you more than you know. Thank you for your love, your patience, your strength, and all the little things you do that never go unnoticed.<br><br>
+I’m grateful for you, for the memories we’ve made, and for every moment I still get to share with you. I hope this Christmas brings you peace, happiness, good health, and plenty of reasons to smile. You deserve all the beautiful things life has to offer.<br><br>
+No matter how grown I get, I’ll always be your child. I love you, Mum. Thank you for being my mum.
+<div class="sig">With all my love,<br>Your son ❤️</div></div>
+<div class="son"><img class="photo" src="assets/from-your-son.jpg" alt="A photo from your son"><p class="caption">From the boy who will always be your son. ❤️</p></div>
+<div style="margin:25px auto 8px"><button id="musicBtn">♫ Play a little piano for Mum</button><div class="hint" id="hint">Tap to start a soft, gentle piano melody.</div></div>
+</section><footer>made with love · Christmas 2026<br><br>from <strong>SHAKES</strong> to Mum ❤️</footer></main>
+<script>
+const layer=document.getElementById('hearts');for(let i=0;i<24;i++){let e=document.createElement('span');e.className='heart';e.textContent=['♡','♥','✧'][i%3];e.style.left=Math.random()*100+'vw';e.style.fontSize=(12+Math.random()*17)+'px';e.style.animationDuration=(10+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';layer.appendChild(e)}
+let ctx=null,timer=null,playing=false,step=0;const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
+function note(f,t,d,v){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.03)}
+function play(){if(!playing)return;let t=ctx.currentTime,f=melody[step%melody.length];note(f,t,.72,.045);note(f/2,t,.85,.018);if(step%4===0)note(melody[(step+2)%melody.length]*1.5,t+.02,.55,.012);step++;timer=setTimeout(play,650)}
+document.getElementById('musicBtn').onclick=async()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();playing=!playing;let b=document.getElementById('musicBtn'),h=document.getElementById('hint');if(playing){b.textContent='Ⅱ Pause the piano';h.textContent='A little melody, just for you. ❤️';play()}else{clearTimeout(timer);b.textContent='♫ Play a little piano for Mum';h.textContent='Tap whenever you want to hear it again.'}};
+</script></body></html>
